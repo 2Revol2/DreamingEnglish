@@ -17,6 +17,7 @@ jobs:
     steps:
       - name: Check branch pair
         id: branch_check
+        working-directory: .
         run: |
           if [[ "${{ github.base_ref }}" == "develop" && "${{ github.head_ref }}" == "main" ]] || \
              [[ "${{ github.base_ref }}" == "main" && "${{ github.head_ref }}" == "develop" ]]; then
@@ -36,7 +37,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
           cache-dependency-path: web/package-lock.json
-          
+
       - name: install modules
         if: steps.branch_check.outputs.should_skip != 'true'
         run: npm ci
