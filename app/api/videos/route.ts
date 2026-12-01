@@ -3,11 +3,16 @@ import { VideoLevel } from "@prisma/client";
 import { getVideoServices } from "@/entities/Video";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
+import { appEvents } from "@/shared/lib/metrics/metrics";
 import type { PostVideoBody } from "@/pages/AdminPage";
 import type { SortBy } from "@/entities/Video";
 import type { NextRequest } from "next/server";
 
 export async function GET(req: NextRequest) {
+  appEvents.inc({
+    event: "get_all_videos",
+  });
+
   try {
     const url = new URL(req.url);
 
