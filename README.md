@@ -4,7 +4,7 @@ Learn English with interesting videos tailored for all levels. Master fluency th
 
 **[Live Demo](https://dreamingenglish.vercel.app/)**
 
-![](public/preview.png)
+![](web/public/preview.png)
 
 ## What is Dreaming English?
 
