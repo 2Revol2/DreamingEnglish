@@ -4,7 +4,8 @@ WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma
 COPY . .
-ENV NEXT_PUBLIC_API_URL=/api
+ENV NEXT_PUBLIC_API_URL=http://localhost:3000/api
+
 RUN npm ci && \
     npm run prisma:generate && \
     npm run build
