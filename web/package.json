@@ -10,7 +10,7 @@
     "lint:fix": "eslint --fix",
     "prisma:generate": "npx prisma generate",
     "prisma:migrate": "npx prisma migrate dev",
-    "prepare": "husky",
+    "prepare": "cd .. && husky web/.husky || true",
     "test:unit": "vitest --project unit"
   },
   "dependencies": {

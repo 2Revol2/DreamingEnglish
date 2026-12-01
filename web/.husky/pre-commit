@@ -1,4 +1,4 @@
-FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+FILES=$(git diff --cached --name-only --diff-filter=ACMR --relative -- . | grep -E '\.(js|jsx|ts|tsx|mjs)$' || true)
 
 if [ -n "$FILES" ]; then
   echo "$FILES" | xargs -r npx eslint --fix --no-error-on-unmatched-pattern
