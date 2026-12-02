@@ -38,19 +38,32 @@ This approach keeps behavior consistent across sessions and devices while keepin
 
 ## Product Overview
 
-1. Sign up with Google/GitHub account or as a quest
+1. Sign up with a Google/GitHub account or continue as a guest
 2. Set daily goal (default - 15 minutes)
 3. Browse videos
-4. Watch videos progress updates automatically
+4. Watch videos; progress updates automatically
 5. Practice using AI chat
 6. View progress
 
 The platform focuses on building a consistent learning habit rather than completing lessons.
 
 ## Project Structure
-The app follows **Feature-Sliced Design (FSD)** architecture for scalability and maintainability:
+
+This repository contains the web app, a separate Telegram bot for adding videos, and monitoring configuration:
+
+```text
+.
+├── web/              # Next.js app, API routes, Prisma schema, and tests
+│   ├── app/          # Next.js App Router and API routes
+│   ├── src/          # UI organized with Feature-Sliced Design
+│   └── prisma/       # Database schema and migrations
+├── bot/              # Telegram bot, its own dependencies, migrations, and tests
+└── infra/            # Docker Compose setup for the app, Prometheus, and Grafana
 ```
-src/
+
+The web app in `web/` follows **Feature-Sliced Design (FSD)** architecture for scalability and maintainability:
+```
+web/src/
 ├── app/          # Everything that makes the app run e.g. global styles, providers.
 │
 ├── shared/       # Reusable utilities, hooks, types, UI components
@@ -88,6 +101,8 @@ src/
     └── ...
 ```
 
+See [the bot README](bot/README.md) for its workflow, setup, and commands. The web app and bot have separate dependencies and lockfiles; there is no root package manager workspace.
+
 **Architecture Principles:**
 - **Layers**: Shared → Entities → Features → Widgets → Pages
 - **Isolation**: Each slice is independent and reusable
@@ -119,8 +134,22 @@ src/
 
 ## Local Development
 
+Run the web commands from `web/` (there is no root `package.json`). You need Node.js 22, npm, and a PostgreSQL database.
+
+```bash
+cd web
+cp .env.example .env   # Fill in DATABASE_URL, NEXTAUTH_SECRET, and the providers you use
+npm ci
+npm run prisma:generate
+npm run prisma:migrate
+npm run dev
+```
+
+The app is then available at `http://localhost:3000`. To run the Telegram bot, follow [bot/README.md](bot/README.md#4-run); it uses Python and `uv` rather than npm. The monitoring stack is defined in [`infra/compose.yaml`](infra/compose.yaml).
+
 ### Scripts
 ```bash
+cd web
 npm run dev              # Start dev server
 npm run build            # Build for production
 npm run lint             # Check code quality
@@ -152,6 +181,6 @@ npm run prisma:migrate   # Run migrations
 
 ## License
 
-See LICENSE file.
+See the [web app's MIT license](web/LICENSE).
 
 
