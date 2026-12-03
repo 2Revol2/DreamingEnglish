@@ -12,3 +12,7 @@ scrape_configs:
     metrics_path: "/api/metrics"
     static_configs:
       - targets: ["app:3000"]
+
+  - job_name: node
+    static_configs:
+      - targets: [ 'host.docker.internal:9100' ]

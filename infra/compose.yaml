@@ -23,6 +23,8 @@ services:
         - prometheus_data:/prometheus
       networks:
         - monitoring
+      extra_hosts:
+        - "host.docker.internal:host-gateway"
 
   grafana:
       image: grafana/grafana:latest
@@ -37,7 +39,16 @@ services:
         - grafana-storage:/var/lib/grafana
       networks:
         - monitoring
-
+  node_exporter:
+    image: quay.io/prometheus/node-exporter:latest
+    container_name: node_exporter
+    command:
+      - '--path.rootfs=/host'
+    network_mode: host
+    pid: host
+    restart: unless-stopped
+    volumes:
+      - '/:/host:ro,rslave'
 networks:
   monitoring:
     driver: bridge

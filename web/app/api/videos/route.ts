@@ -3,16 +3,12 @@ import { VideoLevel } from "@prisma/client";
 import { getVideoServices } from "@/entities/Video";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
-import { appEvents } from "@/shared/lib/metrics/metrics";
-import type { PostVideoBody } from "@/pages/AdminPage";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { SortBy } from "@/entities/Video";
 import type { NextRequest } from "next/server";
+import type { PostVideoBody } from "@/pages/AdminPage";
 
-export async function GET(req: NextRequest) {
-  appEvents.inc({
-    event: "get_all_videos",
-  });
-
+export const GET = withHttpMetrics("/api/videos", async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
 
@@ -48,9 +44,9 @@ export async function GET(req: NextRequest) {
     console.error("Error fetching videos:", error);
     return NextResponse.json({ error: "Error fetching videos" }, { status: 500 });
   }
-}
+});
 
-export async function POST(req: NextRequest) {
+export const POST = withHttpMetrics("/api/videos", async function POST(req: NextRequest) {
   try {
     const { userId } = await getAuth();
 
@@ -111,4 +107,4 @@ export async function POST(req: NextRequest) {
     console.error(error);
     return NextResponse.json({ error: "Error creating video" }, { status: 500 });
   }
-}
+});

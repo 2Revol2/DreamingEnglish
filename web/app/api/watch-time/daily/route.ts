@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { formatInTimeZone } from "date-fns-tz";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { NextRequest } from "next/server";
 
-export async function GET(req: NextRequest) {
+export const GET = withHttpMetrics("/api/watch-time/daily", async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
 
@@ -39,9 +40,9 @@ export async function GET(req: NextRequest) {
     console.log(error);
     return NextResponse.json({ error: "Error fetching user daily watch time" }, { status: 500 });
   }
-}
+});
 
-export async function POST(req: NextRequest) {
+export const POST = withHttpMetrics("/api/watch-time/daily", async function POST(req: NextRequest) {
   try {
     const bodyPromise = req.json();
 
@@ -90,4 +91,4 @@ export async function POST(req: NextRequest) {
     console.log(error);
     return NextResponse.json({ error: "Error updating daily watch-time time" }, { status: 500 });
   }
-}
+});

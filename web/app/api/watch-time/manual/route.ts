@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { NextRequest } from "next/server";
 
-export async function POST(req: NextRequest) {
+export const POST = withHttpMetrics("/api/watch-time/manual", async function POST(req: NextRequest) {
   try {
     const bodyPromise = req.json();
 
@@ -30,4 +31,4 @@ export async function POST(req: NextRequest) {
     console.log(error);
     return NextResponse.json({ error: "Error updating manual watch-time time" }, { status: 500 });
   }
-}
+});

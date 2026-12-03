@@ -5,6 +5,7 @@ import { basePromptForAI } from "@/shared/constants/basePromptForAI";
 import { getAuth } from "@/shared/auth/getAuth";
 import { consumeAiChatQuota, getClientIp, refundAiChatQuota } from "@/shared/lib/aiChatQuota";
 import { AllAiProvidersFailedError, createAiChatCompletion } from "@/shared/lib/aiProvider";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { AiChatMessage } from "@/shared/lib/aiProvider";
 import type { AiChatRequester } from "@/shared/lib/aiChatQuota";
 import type { NextRequest } from "next/server";
@@ -16,7 +17,7 @@ const rateLimitHeaders = (limit: number, remaining: number, resetAt: Date) => ({
   "X-RateLimit-Reset": resetAt.toISOString(),
 });
 
-export async function POST(req: NextRequest) {
+export const POST = withHttpMetrics("/api/chat", async function POST(req: NextRequest) {
   let reservedIdentifier: string | null = null;
 
   try {
@@ -86,4 +87,4 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ error: "Error sending the message" }, { status: 500 });
   }
-}
+});

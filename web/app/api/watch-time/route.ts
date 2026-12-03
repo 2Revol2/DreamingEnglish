@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { NextRequest } from "next/server";
 
-export async function GET(req: NextRequest) {
+export const GET = withHttpMetrics("/api/watch-time", async function GET(_req: NextRequest) {
   try {
     const { userId } = await getAuth();
 
@@ -26,4 +27,4 @@ export async function GET(req: NextRequest) {
     console.log(error);
     return NextResponse.json({ error: "Error fetching user watch-time time" }, { status: 500 });
   }
-}
+});

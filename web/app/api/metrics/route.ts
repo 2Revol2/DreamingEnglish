@@ -1,4 +1,5 @@
 import client from "@prometheus-io/client";
+import "@/shared/lib/metrics/metrics";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
 import { UpdateMeSchema } from "@/entities/User";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { NextRequest } from "next/server";
 
-export async function GET(req: NextRequest) {
+export const GET = withHttpMetrics("/api/me", async function GET(_req: NextRequest) {
   try {
     const { userId } = await getAuth();
 
@@ -36,9 +37,9 @@ export async function GET(req: NextRequest) {
     console.error("Error fetching user:", error);
     return NextResponse.json({ error: error }, { status: 500 });
   }
-}
+});
 
-export async function PUT(req: NextRequest) {
+export const PUT = withHttpMetrics("/api/me", async function PUT(req: NextRequest) {
   try {
     const { userId } = await getAuth();
     if (!userId) {
@@ -77,4 +78,4 @@ export async function PUT(req: NextRequest) {
     console.error("Error updating user:", error);
     return NextResponse.json({ error: "Error updating user" }, { status: 500 });
   }
-}
+});

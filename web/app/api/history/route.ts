@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { formatInTimeZone } from "date-fns-tz";
 import { prisma } from "@/shared/lib/prisma/prismaClient";
 import { getAuth } from "@/shared/auth/getAuth";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { NextRequest } from "next/server";
 
-export async function GET(req: NextRequest) {
+export const GET = withHttpMetrics("/api/history", async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
 
@@ -57,9 +58,9 @@ export async function GET(req: NextRequest) {
     console.error("Error fetching video:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
-}
+});
 
-export async function POST(req: NextRequest) {
+export const POST = withHttpMetrics("/api/history", async function POST(req: NextRequest) {
   try {
     const bodyPromise = req.json();
     const { userId } = await getAuth();
@@ -109,4 +110,4 @@ export async function POST(req: NextRequest) {
     console.error("Error updating history:", error);
     return NextResponse.json({ error: "Error updating history" }, { status: 500 });
   }
-}
+});

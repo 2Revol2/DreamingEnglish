@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     "/*": ["./node_modules/.prisma/client/**/*"],
   },
   output: "standalone",
+  serverExternalPackages: ["@prometheus-io/client"],
   experimental: {
     optimizePackageImports: ["lucide-react", "react-icons", "radix-ui"],
   },

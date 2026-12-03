@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { getUserStatsService } from "@/entities/User";
 import { getAuth } from "@/shared/auth/getAuth";
+import { withHttpMetrics } from "@/shared/lib/metrics/withHttpMetrics";
 import type { NextRequest } from "next/server";
 
-export async function GET(req: NextRequest) {
+export const GET = withHttpMetrics("/api/stats", async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
 
@@ -28,4 +29,4 @@ export async function GET(req: NextRequest) {
     console.log(error);
     return NextResponse.json({ error: "Error fetching user stats" }, { status: 500 });
   }
-}
+});
