@@ -1,5 +1,4 @@
 import { FaGithub } from "react-icons/fa";
-import { MdOutlineEmail } from "react-icons/md";
 import { Container } from "@/shared/ui/container";
 
 export const AboutPage = () => {
@@ -17,22 +16,16 @@ export const AboutPage = () => {
       <div className="bg-secondary-background py-8 px-2">
         <Container className={"max-w-4xl flex flex-col gap-3 space-y-2 leading-relaxed lg:px-0 text-lg"}>
           <p>
-            DreamingEnglish is a personal project by Maksym, a developer who struggled to improve his English using
-            traditional learning methods. Like many learners, I spent years memorizing rules and vocabulary but still
-            felt stuck when it came to real understanding.
+            DreamingEnglish is a platform designed to help learners improve their English through comprehensible input.
+            By focusing on engaging and understandable content, learners can gradually develop their listening skills
+            and build a natural understanding of the language.
           </p>
           <p>
-            After discovering the comprehensible input approach, I realized there was no platform like DreamingSpanish
-            focused specifically on English learners, so I decided to build one. I have been using this method for
-            almost a year, and during this time I have started to feel real progress. While learning, I also noticed
-            that sometimes I still couldn’t understand certain words even after hearing them many times. That’s why I
-            added AI chat under each video to help clarify unknown words. My goal is to share this effective and natural
-            way of learning English with everyone.
+            The platform offers videos for different levels, allowing learners to immerse themselves in English at their
+            own pace. An AI chat under each video helps clarify unfamiliar words and expressions when needed. Our goal
+            is to make this effective and natural way of learning English accessible to everyone.
           </p>
-          <p>
-            DreamingEnglish is open source, so anyone can contribute. If you have ideas or suggestions, I’d love to hear
-            from you.
-          </p>
+          <p>DreamingEnglish is open source, so anyone can contribute. Ideas and suggestions are always welcome.</p>
           <ul>
             <li className={"flex items-center gap-1 flex-wrap"}>
               <FaGithub size={20} />
@@ -45,13 +38,8 @@ export const AboutPage = () => {
                 GitHub
               </a>
             </li>
-            <li className={"flex items-center gap-1 flex-wrap"}>
-              <MdOutlineEmail />
-              My email:
-              <b>maksimbaluta02@gmail.com</b>{" "}
-            </li>
           </ul>
-          <p>Feel free to contact me or contribute and improve this project!</p>
+          <p>Feel free to contribute and help improve this project!</p>
         </Container>
       </div>
       <div className="bg-gradient-to-b  from-secondary-background to-background h-16" />
