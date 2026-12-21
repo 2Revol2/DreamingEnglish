@@ -28,10 +28,7 @@ export const Footer = () => {
         </div>
       </Container>
       <div className=" border-t border-border pt-4 text-center text-sm text-muted-foreground">
-        Made with ❤️ by{" "}
-        <Link className={" font-medium"} href="https://github.com/2Revol2" target="_blank">
-          Revol
-        </Link>
+        Made with ❤️ by <span className={" font-medium"}>Revol</span>
       </div>
     </footer>
   );
